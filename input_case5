@@ -1,0 +1,265 @@
+# specify output files, use Citcom_test_TG.c under bin
+datadir="./output/appendixcase2_THe-6FBZ10IceVisce+15/appendixcase2_1"
+datafile="appendixcase2_1"
+
+# Reference state
+reference_state=1
+refstate_file="./refstates/Refstate37ES"
+
+output_format=vtk
+write_q_files=20
+use_cbf_topo=1
+#output_format=hdf5
+output_optional=horiz_avg,avg_depth,comp_nd,tracer
+checkpointFrequency=1000
+output_ll_max=20 # for geoid output
+ll_max=20
+outpower_ll_max=20 # for power_r output
+nlong=361       nlati=181
+
+# specify input files
+# Important: when file_vbcs is 1, make sure topvbc is also turned on.
+file_vbcs=0
+vel_bound_file="velbc/velbc_full"
+
+coor=0
+coor_file=""
+r_grid_layers=3
+rr=0.917681,0.977578,1.000000
+nr=1,31,49      # 3.11 km for lower layer and 1.94km for upper layer
+
+mat_control=0
+mat_file=""
+
+# processors, mesh grid information
+nproc_surf=12
+nprocx=4
+nprocy=4
+nprocz=1
+mgunitx=8
+mgunity=8	# nodex = nodey = 129 dx = dy = 13.4km
+mgunitz=9	# nodez = 37
+levels=3	# node = 1 + nproc * mgunit * 2 ^ (levels - 1)
+
+
+# the calculation region definition
+radius_inner=0.917681
+radius_outer=1.000000
+
+
+# restart info
+restart=off
+post_p=0
+datadir_old="./output/appendixcase1_THe-6FBZ10VC3/appendixcase1_10ascii14000"
+datafile_old="appendixcase1_10ascii"
+solution_cycles_init=14000
+zero_elapsed_time=0
+use_cbf_topo=on
+
+# timestepping information
+minstep=1
+maxstep=100001
+maxtotstep=100001
+storage_spacing=200
+cpu_limits_in_seconds=360000000
+
+# Initial temperature
+tic_method=-1
+background_profile_file="./initT/initT37_fullocean"
+half_space_age=6
+mantle_temp=0.9066
+#read_T_bin=1
+
+# Perturbation settings
+num_perturbations=1
+perturbmag=0.001 #test
+perturbl=2
+perturbm=2
+perturblayer=36
+
+# Boundary Conditions
+topvbc=0
+    topvbxval=0.0
+    topvbyval=0.0
+
+botvbc=0
+    botvbxval=0.0
+    botvbyval=0.0
+
+toptbc=2
+    toptbcval=0.0
+
+bottbc=0
+    bottbcval=46.7
+
+# Lith age settings
+lith_age=0
+lith_age_file=""
+lith_age_time=0
+lith_age_depth=0.031400
+temperature_bound_adj=0
+depth_bound_adj=0.157000
+width_bound_adj=0.087270
+
+
+# miscellaneous information
+stokes_flow_only=0
+inputdiffusivity=1.0
+rayleigh=1.3356e+11  # with Tmax=273K and Tmin=45K
+Q0=0.0
+surfaceT=0.1
+tide=1
+tide_type=1		# 0 for MaxwellPoint, 1 for thin-shell PM
+thinshell_type=2	# 0 for eccentricity tide, 1 for obliquity tide, 2 for mixed tide
+tide_amplifier=1.0
+tracer_adjustment=1
+unfixed_phase_boundary=0
+basalLayer_heating=0
+R3DDEPV_prefix=1
+
+
+# required information
+Problem=convection
+Geometry=sphere
+Spacing=regular
+Solver=multigrid
+node_assemble=1
+
+
+# Depth Information
+# for material above z_lith,    mat = 1;
+# for material above z_410,     mat = 2;
+# for material above z_lmantle, mat = 3;
+# for material below z_lmantle, mat = 4;
+z_lith=0.002287                 # fake boundary
+z_410=0.006860			# also depth of ice-water phase change
+z_lmantle=0.032013		# fake boundary
+z_cmb=0.082319			# bottom of the calculation domain
+
+
+# Viscosity Information
+Viscosity=system
+rheol=3
+visc_smooth_method=3
+
+VISC_UPDATE=on
+num_mat=4
+
+TDEPV=on
+viscE=21.0,21.0,21.0,21.0 			#visc-contrast=1e+6
+viscT=.52,.52,.52,.52
+visc0=1.0,1.0,1.0,1.0
+viscosity_linear_increase_slope=0.0,0.0,0.0,2.0e+5
+
+SDEPV=off
+sdepv_expt=1,1,1,1
+sdepv_misfit=0.020
+
+CDEPV=on
+cdepv_ff=1,0.01
+
+low_visc_channel=off
+low_visc_wedge=off
+lv_min_radius=0.9764
+lv_max_radius=0.9921
+lv_channel_thickness=0.0047
+lv_reduction=0.5
+
+VMIN=on
+visc_min=5.0e-3
+VMAX=on
+visc_max=1.0e+6
+
+
+# Tracer information
+tracer=on
+
+tracer_ic_method=0
+tracers_per_element=8
+tracer_file="tracer.dat"
+
+tracer_flavors=2
+ic_method_for_flavors=0
+#super_cont_datafile="block4.dat"
+z_interface=0.997713
+
+regular_grid_deltheta=0.1
+regular_grid_delphi=0.1
+
+chemical_buoyancy=on
+buoy_type=1
+buoyancy_ratio=4.606
+reset_initial_composition=on
+
+
+# Phase Change Information
+Ra_410=0.0		# Rab = buoy_ratio * Ra
+clapeyron410=-1.121
+clapeyron410a1=-1.121
+clapeyron410a2=0.0
+clapeyrno410a3=0.0
+clapeyron410a4=0.0
+transT410=0.9302
+width410=0.0064		# use 10km for transition
+
+
+# Dimensional Information
+radius=1561e3
+density=917.0
+total_mean_density=3013
+thermdiff=1.2e-6
+gravacc=1.315
+thermexp=1.6e-4
+refvisc=1.0e+15
+cp=2100
+density_above=0.0
+density_below=3300.0
+Tsurf=95.0
+Tbot=277.0
+basalHeatFlux=1.05e-2
+expected_strain=1.0e-5
+orbital_freq=2.0e-5
+youngs_mod=4.0e+9
+eccentricity=0.009
+inclination=0.0017	# axial tilt in radian
+poisson_ratio=0.333
+
+
+# Data input and program debugging
+DESCRIBE=off
+BEGINNER=off
+VERBOSE=on
+
+verbose=off
+see_convergence=1
+
+
+# Solver Related Matters
+mg_cycle=1
+down_heavy=2
+up_heavy=2
+vlowstep=20
+vhighstep=2
+
+piterations=375
+accuracy=1.0e-2
+tole_compressibility=1.0e-7
+
+ADV=on
+fixed_timestep=0.0
+finetunedt=0.85
+adv_sub_iterations=2
+adv_gamma=0.5
+
+precond=on
+aug_lagr=on
+aug_number=2.0e3
+
+#remove_rigid_rotation=on
+
+# Age information
+start_age=4.0
+reset_startage=0
+
+# T controller
+T_interior_max_for_exit=3.0
