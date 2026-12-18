@@ -1,6 +1,6 @@
 # specify output files, use Citcom_test_TG.c under bin
-datadir="./output/appendixcase4_THe-6FBZ10Mesh45/appendixcase4_1"
-datafile="appendixcase4_1"
+datadir="./output/appendixcase4_THe-6FBZ10Mesh45/appendixcase4_b1"
+datafile="appendixcase4_b1"
 
 # Reference state
 reference_state=1
@@ -50,8 +50,8 @@ radius_outer=1.000000
 # restart info
 restart=off
 post_p=0
-datadir_old="./output/appendixcase4_FBZ10THe-6Mesh45/appendixcase4_1"
-datafile_old="appendixcase4_1"
+datadir_old="./output/appendixcase4_FBZ10THe-6Mesh45/appendixcase4_b1"
+datafile_old="appendixcase4_b1"
 solution_cycles_init=2000
 zero_elapsed_time=0
 use_cbf_topo=on
@@ -65,7 +65,7 @@ cpu_limits_in_seconds=360000000
 
 # Initial temperature
 tic_method=-24
-background_profile_file="./initT/initT45_15kmShell"
+background_profile_file="./initT/initialT45_fullocean"
 half_space_age=6
 mantle_temp=0.9066
 #read_T_bin=1
