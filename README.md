@@ -8,4 +8,4 @@ Open any two input files in a text editor or run `git diff --no-index input_case
 
 ## Running a case
 
-All eight configurations reference `./refstates/Refstate37ES`. Provide the reference-state file at that path relative to the working directory, or update `refstate_file`. Check the output directory before running each case. The model executable, reference-state file and simulation outputs are not included.
+Check the output directory before running each case. The repository does not include the model executable or simulation outputs.
